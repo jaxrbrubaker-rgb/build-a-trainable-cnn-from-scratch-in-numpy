@@ -26,8 +26,13 @@ def row_sum(matrix):
     return np.sum(matrix, axis=1, keepdims=True)
 pass
 
-# Step 4 - exp_shifted (not yet solved)
-# TODO: implement
+# Step 4 - exp_shifted
+import numpy as np
+
+def exp_shifted(logits):
+    shifted = logits - np.max(logits, axis=1, keepdims=True)
+    return np.exp(shifted)
+pass
 
 # Step 5 - stable_softmax (not yet solved)
 # TODO: implement
