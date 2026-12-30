@@ -34,8 +34,13 @@ def exp_shifted(logits):
     return np.exp(shifted)
 pass
 
-# Step 5 - stable_softmax (not yet solved)
-# TODO: implement
+# Step 5 - stable_softmax
+def stable_softmax(logits):
+   shifted = logits - np.max(logits, axis=1, keepdims=True)
+   exp_values = np.exp(shifted)
+   sums = np.sum(exp_values, axis=1, keepdims=True)
+   return exp_values / sums
+pass
 
 # Step 6 - one_hot (not yet solved)
 # TODO: implement
